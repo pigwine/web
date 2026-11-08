@@ -93,6 +93,10 @@ useHead(() => ({ htmlAttrs: { lang: locale.value }, link: [{ rel: 'canonical', h
         <span v-if="showingStudy" class="gallery-study-note">{{ t('视觉样稿 · 示例图片', 'Visual study · sample images') }}</span>
         <span class="gallery-count">{{ String(gallery.length).padStart(2, '0') }}</span>
       </header>
+      <nav class="gallery-view-tabs" :aria-label="t('导览视图', 'Gallery views')">
+        <NuxtLink :to="`${base}/work`" aria-current="page">{{ t('主线', 'By branch') }}</NuxtLink>
+        <NuxtLink :to="`${base}/wall`">{{ t('瀑布流', 'Image wall') }}</NuxtLink>
+      </nav>
       <div v-if="error" class="empty-state" role="alert">{{ t('内容暂时无法加载，请稍后刷新。', 'Content is temporarily unavailable. Please refresh.') }}</div>
       <div v-else-if="gallery.length" class="gallery-presentation">
         <div class="gallery-sections">
@@ -110,7 +114,6 @@ useHead(() => ({ htmlAttrs: { lang: locale.value }, link: [{ rel: 'canonical', h
                 <div class="gallery-image" :class="{ 'gallery-image--type': !item.cover }">
                   <img v-if="item.cover" :src="item.cover" :alt="item.translation.title" loading="lazy">
                   <span v-else>{{ item.translation.title }}</span>
-                  <span class="gallery-open" aria-hidden="true">＋</span>
                 </div>
                 <figcaption><span class="gallery-title">{{ item.translation.title }}</span><span class="gallery-meta">{{ branchLabel(item, group.branch) }}<span aria-hidden="true"> / </span>{{ item.date.slice(0, 4) }}</span></figcaption>
               </figure>
